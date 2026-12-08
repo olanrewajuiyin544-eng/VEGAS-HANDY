@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c35">
+<title>VEGAS HANDY | Find Help. Get Things Done.</title>
+
+<style>
+:root {
+  --navy:#101c35;
+  --blue:#203c65;
+  --gold:#e9b957;
+  --light:#f5f7fb;
+  --muted:#778399;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--navy);
+  background:var(--light);
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-icon{
+  background:var(--gold);
+  color:var(--navy);
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:25px;
+  font-weight:bold;
+}
+.brand-name{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.brand-name span{color:var(--gold)}
+nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  font-size:14px;
+}
+nav a{color:#e0e6f1}
+.nav-button{
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 16px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.hero{
+  background:
+  radial-gradient(ellipse at 85% 20%,#38547b 0%,transparent 40%),
+  linear-gradient(120deg,#101c35,#1c355c);
+  color:white;
+  padding:75px 7% 85px;
+}
+.hero-content{max-width:780px}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,62px);
+  line-height:1.12;
+  margin:18px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:#d4ddec;
+  line-height:1.8;
+  font-size:16px;
+  max-width:580px;
+}
+.search-box{
+  display:flex;
+  background:white;
+  padding:8px;
+  border-radius:12px;
+  max-width:720px;
+  margin-top:30px;
+  gap:8px;
+}
+.search-box input{
+  border:0;
+  outline:0;
+  padding:14px;
+  flex:1;
+  min-width:0;
+}
+.search-box button{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:8px;
+  padding:14px 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero-note{
+  font-size:12px!important;
+  color:#bdcbe0!important;
+}
+
+section{padding:55px 7%}
+.section-heading{margin-bottom:25px}
+.kicker{
+  color:#a67a27;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.8px;
+}
+.section-heading h2{
+  font-size:27px;
+  margin:8px 0;
+}
+.section-heading p{
+  color:var(--muted);
+  margin:0;
+  font-size:14px;
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.category{
+  background:white;
+  border:1px solid #e9edf4;
+  border-radius:13px;
+  padding:23px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.category:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 9px 25px #152b4810;
+}
+.category-icon{
+  font-size:31px;
+  margin-bottom:12px;
+}
+.category strong{font-size:14px}
+.category small{
+  display:block;
+  color:var(--muted);
+  margin-top:7px;
+  font-size:11px;
+}
+
+.providers{background:white}
+.provider-tools{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.provider-tools input,
+.provider-tools select{
+  background:#f7f8fb;
+  border:1px solid #e1e6ef;
+  border-radius:8px;
+  padding:13px;
+  flex:1;
+  min-width:130px;
+}
+.provider-tools button{
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:13px 20px;
+  cursor:pointer;
+}
+.provider-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.provider-card{
+  background:white;
+  border:1px solid #e8ebf1;
+  padding:21px;
+  border-radius:13px;
+}
+.provider-card h3{
+  margin:0 0 8px;
+  font-size:17px;
+}
+.provider-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.provider-type{
+  display:inline-block;
+  background:#fff5df;
+  color:#90631b;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+.whatsapp{
+  display:inline-block;
+  background:#13834a;
+  color:white;
+  padding:11px 14px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  background:#f7f9fc;
+  border:1px dashed #cbd4e2;
+  border-radius:13px;
+  padding:35px 15px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.empty b{
+  display:block;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.join{
+  background:var(--navy);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  padding:42px;
+  border-radius:17px;
+}
+.join h2{font-size:27px;margin:10px 0}
+.join p{color:#c5d0e1;line-height:1.7;font-size:14px}
+.join button{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:15px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.form-section{background:#f5f7fb}
+.form-card{
+  max-width:570px;
+  background:white;
+  margin:auto;
+  padding:25px;
+  border-radius:14px;
+  border:1px solid #e7eaf0;
+}
+.form-card input,
+.form-card select{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #dfe4ec;
+  border-radius:7px;
+}
+.form-card button{
+  background:var(--navy);
+  color:white;
+  border:0;
+  width:100%;
+  padding:15px;
+  border-radius:7px;
+  font-weight:bold;
+  margin-top:10px;
+}
+#message{font-size:13px;line-height:1.6}
+
+footer{
+  background:#0b1427;
+  color:white;
+  padding:35px 7%;
+}
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+footer p{
+  color:#aebbd0;
+  font-size:13px;
+  line-height:1.8;
+}
+.copyright{
+  border-top:1px solid #ffffff20;
+  margin-top:25px;
+  padding-top:20px;
+  font-size:11px;
+  color:#9ba9bd;
+}
+
+@media(max-width:700px){
+  header{padding:15px 5%}
+  nav{gap:12px}
+  nav a:not(.nav-button){display:none}
+  .hero{padding:55px 6% 65px}
+  .hero h1{font-size:39px}
+  section{padding:40px 6%}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .provider-grid{grid-template-columns:1fr}
+  .join{padding:27px;display:block}
+  .join button{margin-top:12px}
+  .search-box{flex-wrap:wrap}
+  .search-box input{width:100%;flex-basis:100%}
+  .search-box button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">V</div>
+    <div class="brand-name">VEGAS <span>HANDY</span></div>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#providers">Find workers</a>
+    <a href="#register" class="nav-button">Join as a provider</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">YOUR LOCAL SERVICE CONNECTION</div>
+    <h1>Find the right professional. <span>Get it done.</span></h1>
+    <p>
+      From home repairs to everyday services,
+      discover skilled local professionals who can
+      help you get things done. All in one place.
+    </p>
+    <div class="search-box">
+      <input id="mainSearch" placeholder="What service do you need?">
+      <button onclick="searchMain()">Find a professional</button>
+    </div>
+    <p class="hero-note">
+      Discover services in Ibadan and across Southwest Nigeria.
+    </p>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-heading">
+    <div class="kicker">EXPLORE OUR SERVICES</div>
+    <h2>What do you need help with?</h2>
+    <p>Choose a category to find the right professional.</p>
+  </div>
+
+  <div class="categories">
+    <div class="category" onclick="choose('Plumber')">
+      <div class="category-icon">🔧</div>
+      <strong>Plumbing</strong>
+      <small>Leaks, pipes and repairs</small>
+    </div>
+    <div class="category" onclick="choose('Electrician')">
+      <div class="category-icon">💡</div>
+      <strong>Electrical</strong>
+      <small>Wiring and installations</small>
+    </div>
+    <div class="category" onclick="choose('Cleaner')">
+      <div class="category-icon">🧹</div>
+      <strong>Cleaning</strong>
+      <small>Home and office cleaning</small>
+    </div>
+    <div class="category" onclick="choose('Mechanic')">
+      <div class="category-icon">🚗</div>
+      <strong>Mechanics</strong>
+      <small>Vehicle repairs</small>
+    </div>
+    <div class="category" onclick="choose('Painter')">
+      <div class="category-icon">🎨</div>
+      <strong>Painting</strong>
+      <small>Home and building painting</small>
+    </div>
+    <div class="category" onclick="choose('Carpenter')">
+      <div class="category-icon">🪚</div>
+      <strong>Carpentry</strong>
+      <small>Furniture and woodwork</small>
+    </div>
+    <div class="category" onclick="choose('AC Technician')">
+      <div class="category-icon">❄️</div>
+      <strong>AC Services</strong>
+      <small>Cooling and maintenance</small>
+    </div>
+    <div class="category" onclick="choose('Other')">
+      <div class="category-icon">🛠️</div>
+      <strong>Other Services</strong>
+      <small>More skilled professionals</small>
+    </div>
+  </div>
+</section>
+
+<section class="providers" id="providers">
+  <div class="section-heading">
+    <div class="kicker">LOCAL PROFESSIONALS</div>
+    <h2>Find service providers</h2>
+    <p>Search by service or location.</p>
+  </div>
+
+  <div class="provider-tools">
+    <input id="serviceSearch" placeholder="Search service or worker">
+    <input id="locationSearch" placeholder="Enter city or area">
+    <button onclick="filterWorkers()">Search</button>
+  </div>
+
+  <div class="provider-grid" id="workerList"></div>
+</section>
+
+<section>
+  <div class="join">
+    <div>
+      <div class="eyebrow">GROW YOUR BUSINESS</div>
+      <h2>Are you a skilled professional?</h2>
+      <p>Introduce your services to customers looking for help in your area.</p>
+    </div>
+    <button onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">
+      Register your business →
+    </button>
+  </div>
+</section>
+
+<section class="form-section" id="register">
+  <div class="section-heading">
+    <div class="kicker">JOIN OUR COMMUNITY</div>
+    <h2>Become a service provider</h2>
+    <p>Tell customers what you do and where you work.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="providerForm">
+      <input id="name" placeholder="Your full name or business name" required>
+
+      <select id="service" required>
+        <option value="">Choose your service</option>
+        <option>Plumber</option>
+        <option>Electrician</option>
+        <option>Cleaner</option>
+        <option>Mechanic</option>
+        <option>Painter</option>
+        <option>Carpenter</option>
+        <option>AC Technician</option>
+        <option>Other</option>
+      </select>
+
+      <input id="city" placeholder="City or neighbourhood" required>
+      <input id="phone" placeholder="WhatsApp number with country code" required>
+
+      <button type="submit">Submit registration</button>
+    </form>
+    <p id="message"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <div class="brand-name">VEGAS <span>HANDY</span></div>
+      <p>Find Help. Get Things Done.<br>
+      Connecting customers with skilled professionals.</p>
+    </div>
+    <div>
+      <b>Explore</b>
+      <p>
+        <a href="#services">Our services</a><br>
+        <a href="#providers">Find professionals</a><br>
+        <a href="#register">Join VEGAS HANDY</a>
+      </p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 VEGAS HANDY. All rights reserved.
+  </div>
+</footer>
+
+<script>
+let workers = [];
+
+try {
+  workers = JSON.parse(localStorage.getItem("vegasHandyWorkers")) || [];
+} catch(e) {
+  workers = [];
+}
+
+function displayWorkers(list) {
+  const area = document.getElementById("workerList");
+  area.innerHTML = "";
+
+  if (!list.length) {
+    area.innerHTML =
+      '<div class="empty"><b>No professionals listed yet</b>Be the first to register on VEGAS HANDY, or check back soon.</div>';
+    return;
+  }
+
+  list.forEach(w => {
+    const card = document.createElement("div");
+    card.className = "provider-card";
+
+    const type = document.createElement("span");
+    type.className = "provider-type";
+    type.textContent = w.service;
+
+    const title = document.createElement("h3");
+    title.textContent = w.name;
+
+    const location = document.createElement("p");
+    location.textContent = "📍 " + w.city;
+
+    const contact = document.createElement("a");
+    contact.className = "whatsapp";
+    contact.textContent = "Contact on WhatsApp";
+    contact.href = "https://wa.me/" + w.phone;
+    contact.target = "_blank";
+    contact.rel = "noopener noreferrer";
+
+    card.append(type, title, location, contact);
+    area.appendChild(card);
+  });
+}
+
+function filterWorkers() {
+  const service = document.getElementById("serviceSearch").value.toLowerCase();
+  const city = document.getElementById("locationSearch").value.toLowerCase();
+
+  const results = workers.filter(w =>
+    (w.service + " " + w.name).toLowerCase().includes(service) &&
+    w.city.toLowerCase().includes(city)
+  );
+
+  displayWorkers(results);
+}
+
+function choose(service) {
+  document.getElementById("serviceSearch").value = service;
+  document.getElementById("locationSearch").value = "";
+  filterWorkers();
+  document.getElementById("providers").scrollIntoView({behavior:"smooth"});
+}
+
+function searchMain() {
+  document.getElementById("serviceSearch").value =
+    document.getElementById("mainSearch").value;
+  document.getElementById("locationSearch").value = "";
+  filterWorkers();
+  document.getElementById("providers").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("providerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const phone = document.getElementById("phone").value.replace(/\D/g,"");
+
+  if(phone.length < 10 || phone.length > 15) {
+    document.getElementById("message").textContent =
+      "Please enter a valid WhatsApp number with country code.";
+    return;
+  }
+
+  const worker = {
+    name:document.getElementById("name").value.trim(),
+    service:document.getElementById("service").value,
+    city:document.getElementById("city").value.trim(),
+    phone:phone
+  };
+
+  workers.push(worker);
+
+  try {
+    localStorage.setItem("vegasHandyWorkers", JSON.stringify(workers));
+  } catch(error) {
+    document.getElementById("message").textContent =
+      "Unable to save registration on this device.";
+    return;
+  }
+
+  displayWorkers(workers);
+
+  document.getElementById("message").textContent =
+    "Registration saved on this device! Shared online registration will be added next.";
+
+  this.reset();
+});
+
+displayWorkers(workers);
+</script>
+
+</body>
+</html>
